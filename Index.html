@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#fff;color:#111}
+.top{background:#0f1720;color:#fff;text-align:center;padding:48px 20px 56px;border-radius:0 0 50% 50%/0 0 30px 30px}
+.stars{color:#f5a623;font-size:22px;letter-spacing:4px}
+h1{margin:12px 0 8px;font-size:24px}
+.top p{font-size:12px;letter-spacing:1px;opacity:.85}
+.sub{text-align:center;color:#555;font-size:14px;margin:28px 0 18px}
+.list{padding:0 16px;max-width:480px;margin:auto}
+a.btn{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:14px;border:1px solid #e3e3e3;border-radius:14px;text-decoration:none;color:#111}
+.ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.t b{display:block;font-size:16px}
+.t span{font-size:12px;color:#777}
+.arrow{margin-left:auto;color:#999}
+input,button{width:100%;padding:14px;margin-bottom:12px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+button{background:#0f1720;color:#fff;border:0}
+#out{word-break:break-all;font-size:13px;margin-bottom:12px}
+#qr{text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var p = new URLSearchParams(location.search);
+var app = document.getElementById("app");
+function esc(s){return (s||"").replace(/[&<>"]/g,"")}
+
+if (p.get("n")) {
+  var name = esc(p.get("n"));
+  var html = '<div class="top"><div class="stars">★★★★★</div><h1>'+name+'</h1><p>CONNECT WITH US ON ALL PLATFORMS</p></div>';
+  html += '<div class="sub">Choose a platform below to connect with us</div><div class="list">';
+  if (p.get("ig")) html += '<a class="btn" href="'+esc(p.get("ig"))+'"><div class="ic" style="background:#d6249f">IG</div><div class="t"><b>Follow us on Instagram</b><span>Follow photos, reels & updates</span></div><div class="arrow">›</div></a>';
+  if (p.get("wa")) html += '<a class="btn" href="'+esc(p.get("wa"))+'"><div class="ic" style="background:#25d366">WA</div><div class="t"><b>Chat on WhatsApp</b><span>Message us directly on WhatsApp</span></div><div class="arrow">›</div></a>';
+  if (p.get("g")) html += '<a class="btn" href="'+esc(p.get("g"))+'"><div class="ic" style="background:#4285f4">G</div><div class="t"><b>Review on us</b><span>Share your 5-star experience on Google</span></div><div class="arrow">›</div></a>';
+  html += '</div>';
+  app.innerHTML = html;
+} else {
+  app.innerHTML = '<div class="list" style="padding-top:30px"><h1>नया कार्ड बनाओ</h1><br>'
+  + '<input id="n" placeholder="कैफे का नाम">'
+  + '<input id="ig" placeholder="Instagram लिंक">'
+  + '<input id="wa" placeholder="WhatsApp लिंक">'
+  + '<input id="g" placeholder="Google review लिंक">'
+  + '<button onclick="make()">लिंक और QR बनाओ</button>'
+  + '<div id="out"></div><div id="qr"></div></div>';
+}
+
+function make(){
+  var u = location.origin + location.pathname + "?n=" + encodeURIComponent(n.value)
+   + "&ig=" + encodeURIComponent(ig.value)
+   + "&wa=" + encodeURIComponent(wa.value)
+   + "&g=" + encodeURIComponent(g.value);
+  document.getElementById("out").textContent = u;
+  document.getElementById("qr").innerHTML = '<img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(u) + '">';
+}
+</script>
+</body>
+</html>
